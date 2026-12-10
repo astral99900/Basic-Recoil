@@ -8,9 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: |
-          $src = (Get-ChildItem -Recurse -Filter CMakeLists.txt | Select-Object -First 1).DirectoryName
-          cmake -S $src -B build -A x64
+        run: cmake -S "Throwback Recoil" -B build -A x64
       - name: Build
         run: cmake --build build --config Release
       - uses: actions/upload-artifact@v4
